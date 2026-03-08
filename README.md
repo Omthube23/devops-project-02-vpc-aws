@@ -353,10 +353,8 @@ devops-project-02-vpc-aws/
 
 ## 📁 Screenshots
 
-```
-<img width="1911" height="1030" alt="Screenshot 2026-03-07 015949" src="https://github.com/user-attachments/assets/32988f56-c447-4905-98e3-4fb2f7aa67ef" />
 
-```
+<img width="1911" height="1030" alt="Screenshot 2026-03-07 015949" src="https://github.com/user-attachments/assets/32988f56-c447-4905-98e3-4fb2f7aa67ef" />
 
 ---
 ## 🔧 Tech Stack
