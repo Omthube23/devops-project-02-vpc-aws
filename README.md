@@ -17,7 +17,8 @@
 
 ## 📐 Architecture Diagram
 
-![Architecture Diagram](./docs/architecture.svg)
+<img width="1740" height="1070" alt="image" src="https://github.com/user-attachments/assets/603d403d-5d3f-4883-9848-fbfd622b56c4" />
+
 
 ---
 
@@ -48,34 +49,34 @@ Deploy a **modular and scalable Virtual Network Architecture** using Amazon VPC 
                                │
                     ╔══════════▼═══════════╗
                     ║     PUBLIC SUBNET    ║
-                    ║  ┌───────────────┐  ║
-                    ║  │  Network Load │  ║
-                    ║  │  Balancer     │  ║
-                    ║  └──────┬────────┘  ║
-                    ║         │           ║
-                    ║  ┌──────▼────────┐  ║
-                    ║  │  NAT Gateway  │  ║
-                    ║  └───────────────┘  ║
+                    ║  ┌───────────────┐   ║
+                    ║  │  Network Load │   ║
+                    ║  │  Balancer     │   ║
+                    ║  └──────┬────────┘   ║
+                    ║         │            ║
+                    ║  ┌──────▼────────┐   ║
+                    ║  │  NAT Gateway  │   ║
+                    ║  └───────────────┘   ║
                     ╠══════════════════════╣
                     ║    PRIVATE SUBNET    ║
                     ║  (Auto Scaling Grp)  ║
-                    ║  ┌────┐  ┌────┐     ║
-                    ║  │EC2 │  │EC2 │...  ║
-                    ║  │AZ-a│  │AZ-b│     ║
-                    ║  └────┘  └────┘     ║
+                    ║  ┌────┐  ┌────┐      ║
+                    ║  │EC2 │  │EC2 │...   ║
+                    ║  │AZ-a│  │AZ-b│      ║
+                    ║  └────┘  └────┘      ║
                     ╚══════════════════════╝
                           VPC 2: 172.32.0.0/16
                                   │
                         [Transit Gateway]
                                   │
                     ╔═════════════▼═══════════╗
-                    ║      VPC 1: Bastion      ║
-                    ║      192.168.0.0/16      ║
+                    ║      VPC 1: Bastion     ║
+                    ║      192.168.0.0/16     ║
                     ║  ┌──────────────────┐   ║
                     ║  │   Bastion Host   │   ║
                     ║  │ (Public + EIP)   │   ║
                     ║  └──────────────────┘   ║
-                    ╚══════════════════════════╝
+                    ╚═════════════════════════╝
 ```
 
 ---
@@ -348,7 +349,16 @@ devops-project-02-vpc-aws/
 ```
 
 ---
+---
 
+## 📁 Screenshots
+
+```
+<img width="1911" height="1030" alt="Screenshot 2026-03-07 015949" src="https://github.com/user-attachments/assets/32988f56-c447-4905-98e3-4fb2f7aa67ef" />
+
+```
+
+---
 ## 🔧 Tech Stack
 
 ![Amazon EC2](https://img.shields.io/badge/Amazon_EC2-FF9900?style=flat-square&logo=amazonaws&logoColor=white)
