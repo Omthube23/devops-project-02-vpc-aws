@@ -17,7 +17,6 @@
 
 ## 📐 Architecture Diagram
 
-<img width="1903" height="879" alt="Screenshot 2026-03-08 130549" src="https://github.com/user-attachments/assets/c00d1242-7b03-43a6-ba24-0f7a2e0cef45" />
 
 <img width="1740" height="1070" alt="image" src="https://github.com/user-attachments/assets/603d403d-5d3f-4883-9848-fbfd622b56c4" />
 
@@ -354,6 +353,7 @@ devops-project-02-vpc-aws/
 
 ## 📁 Screenshots
 
+<img width="1903" height="879" alt="Screenshot 2026-03-08 130549" src="https://github.com/user-attachments/assets/8178808d-da6e-4df5-a964-9a7d43e5f921" />
 
 <img width="1911" height="1030" alt="Screenshot 2026-03-07 015949" src="https://github.com/user-attachments/assets/32988f56-c447-4905-98e3-4fb2f7aa67ef" />
 
