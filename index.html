@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>DevOps Project 02 - Scalable VPC on AWS</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+    .container {
+      max-width: 800px;
+      text-align: center;
+    }
+    .badge {
+      display: inline-block;
+      background: #ff9900;
+      color: #000;
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-bottom: 20px;
+      text-transform: uppercase;
+    }
+    h1 {
+      font-size: 2.8rem;
+      margin-bottom: 16px;
+      line-height: 1.2;
+    }
+    h1 span { color: #ff9900; }
+    p.subtitle {
+      font-size: 1.1rem;
+      color: #aac;
+      margin-bottom: 40px;
+      line-height: 1.7;
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      margin-top: 30px;
+    }
+    .card {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 12px;
+      padding: 24px 16px;
+      transition: transform 0.2s;
+    }
+    .card:hover { transform: translateY(-4px); }
+    .card .icon { font-size: 2.2rem; margin-bottom: 10px; }
+    .card h3 { font-size: 1rem; color: #ff9900; margin-bottom: 6px; }
+    .card p { font-size: 0.85rem; color: #aab; }
+    footer {
+      margin-top: 60px;
+      font-size: 0.85rem;
+      color: #667;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="badge">☁️ AWS Cloud | DevOps Project 02</div>
+    <h1>Scalable <span>VPC Architecture</span> on AWS</h1>
+    <p class="subtitle">
+      This application is deployed using a production-grade, highly available infrastructure<br/>
+      with Auto Scaling, Load Balancing, Bastion Host access, and VPC peering via Transit Gateway.
+    </p>
+
+    <div class="cards">
+      <div class="card">
+        <div class="icon">🌐</div>
+        <h3>VPC Architecture</h3>
+        <p>Dual VPC setup with 192.168.0.0/16 and 172.32.0.0/16 CIDR blocks</p>
+      </div>
+      <div class="card">
+        <div class="icon">⚖️</div>
+        <h3>Load Balancer</h3>
+        <p>Network Load Balancer distributing traffic across multiple AZs</p>
+      </div>
+      <div class="card">
+        <div class="icon">📈</div>
+        <h3>Auto Scaling</h3>
+        <p>ASG with Min: 2, Max: 4 instances ensuring high availability</p>
+      </div>
+      <div class="card">
+        <div class="icon">🔒</div>
+        <h3>Bastion Host</h3>
+        <p>Secure SSH jump server for private instance access</p>
+      </div>
+      <div class="card">
+        <div class="icon">🔁</div>
+        <h3>Transit Gateway</h3>
+        <p>Private VPC-to-VPC communication without internet exposure</p>
+      </div>
+      <div class="card">
+        <div class="icon">📊</div>
+        <h3>CloudWatch</h3>
+        <p>VPC Flow Logs, custom memory metrics and monitoring</p>
+      </div>
+    </div>
+
+    <footer>
+      Deployed via Apache Web Server · Golden AMI · AWS Auto Scaling Group
+    </footer>
+  </div>
+</body>
+</html>

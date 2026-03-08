@@ -1,0 +1,17 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# AWS credentials - NEVER commit these
+.aws/
+*.pem
+*.key
+credentials
+
+# Logs
+*.log
+
+# Temporary
+*.tmp
+*.zip
+aws/

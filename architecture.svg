@@ -1,0 +1,141 @@
+<svg viewBox="0 0 1000 700" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+  <!-- Background -->
+  <rect width="1000" height="700" fill="#0d1117" rx="12"/>
+
+  <!-- Title -->
+  <text x="500" y="36" text-anchor="middle" fill="#ff9900" font-size="18" font-weight="bold">DevOps Project 02 — Scalable VPC Architecture on AWS</text>
+
+  <!-- ══════════ INTERNET ══════════ -->
+  <ellipse cx="500" cy="80" rx="60" ry="22" fill="#1a2a3a" stroke="#4a9eda" stroke-width="1.5"/>
+  <text x="500" y="84" text-anchor="middle" fill="#4a9eda" font-size="12" font-weight="bold">INTERNET</text>
+  <!-- Down arrow from internet -->
+  <line x1="500" y1="102" x2="500" y2="128" stroke="#4a9eda" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <polygon points="495,125 500,135 505,125" fill="#4a9eda"/>
+
+  <!-- ══════════ ROUTE 53 ══════════ -->
+  <rect x="435" y="136" width="130" height="36" rx="8" fill="#1e3a5f" stroke="#4a9eda" stroke-width="1.5"/>
+  <text x="500" y="157" text-anchor="middle" fill="#7ec8e3" font-size="11" font-weight="bold">🌐 Route 53</text>
+  <text x="500" y="170" text-anchor="middle" fill="#556" font-size="9">CNAME → NLB</text>
+  <line x1="500" y1="172" x2="500" y2="196" stroke="#4a9eda" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <polygon points="495,193 500,203 505,193" fill="#4a9eda"/>
+
+  <!-- ══════════ VPC 2 BOX (App VPC) ══════════ -->
+  <rect x="30" y="200" width="680" height="440" rx="10" fill="none" stroke="#2ea043" stroke-width="2" stroke-dasharray="8,4"/>
+  <text x="50" y="220" fill="#2ea043" font-size="11" font-weight="bold">VPC 2 — App VPC (172.32.0.0/16)</text>
+
+  <!-- IGW label -->
+  <rect x="435" y="204" width="130" height="32" rx="6" fill="#143020" stroke="#2ea043" stroke-width="1"/>
+  <text x="500" y="222" text-anchor="middle" fill="#3fb950" font-size="10" font-weight="bold">🔌 Internet Gateway</text>
+  <line x1="500" y1="236" x2="500" y2="255" stroke="#2ea043" stroke-width="1.5"/>
+  <polygon points="495,252 500,262 505,252" fill="#2ea043"/>
+
+  <!-- ══════════ PUBLIC SUBNET ══════════ -->
+  <rect x="50" y="260" width="640" height="100" rx="8" fill="#0d2318" stroke="#2ea043" stroke-width="1" stroke-dasharray="5,3"/>
+  <text x="70" y="278" fill="#3fb950" font-size="10" font-weight="bold">Public Subnet (Multi-AZ)</text>
+
+  <!-- NLB -->
+  <rect x="180" y="285" width="160" height="50" rx="8" fill="#1a3a1a" stroke="#3fb950" stroke-width="1.5"/>
+  <text x="260" y="306" text-anchor="middle" fill="#7ee787" font-size="11" font-weight="bold">⚖️ Network Load</text>
+  <text x="260" y="320" text-anchor="middle" fill="#7ee787" font-size="11" font-weight="bold">Balancer (NLB)</text>
+
+  <!-- NAT GW -->
+  <rect x="490" y="285" width="160" height="50" rx="8" fill="#1a2a3a" stroke="#4a9eda" stroke-width="1.5"/>
+  <text x="570" y="308" text-anchor="middle" fill="#7ec8e3" font-size="11" font-weight="bold">🔄 NAT Gateway</text>
+  <text x="570" y="320" text-anchor="middle" fill="#556" font-size="9">Outbound only</text>
+
+  <!-- Arrow NLB → Private -->
+  <line x1="260" y1="335" x2="200" y2="388" stroke="#3fb950" stroke-width="1.5"/>
+  <polygon points="196,384 198,393 205,387" fill="#3fb950"/>
+  <line x1="260" y1="335" x2="400" y2="388" stroke="#3fb950" stroke-width="1.5"/>
+  <polygon points="396,384 400,393 405,387" fill="#3fb950"/>
+
+  <!-- ══════════ PRIVATE SUBNET ══════════ -->
+  <rect x="50" y="390" width="640" height="130" rx="8" fill="#0d1a0d" stroke="#388e3c" stroke-width="1" stroke-dasharray="5,3"/>
+  <text x="70" y="408" fill="#388e3c" font-size="10" font-weight="bold">Private Subnet (AZ-1a &amp; AZ-1b) — Auto Scaling Group</text>
+
+  <!-- App Server 1 -->
+  <rect x="80" y="415" width="160" height="85" rx="8" fill="#152015" stroke="#388e3c" stroke-width="1.5"/>
+  <text x="160" y="437" text-anchor="middle" fill="#7ee787" font-size="10" font-weight="bold">🖥️ App Server 1</text>
+  <text x="160" y="452" text-anchor="middle" fill="#aaa" font-size="9">AZ-1a · Apache</text>
+  <text x="160" y="465" text-anchor="middle" fill="#aaa" font-size="9">Port 80 (from NLB)</text>
+  <text x="160" y="478" text-anchor="middle" fill="#aaa" font-size="9">Port 22 (from Bastion)</text>
+  <text x="160" y="491" text-anchor="middle" fill="#ff9900" font-size="9">Golden AMI</text>
+
+  <!-- App Server 2 -->
+  <rect x="280" y="415" width="160" height="85" rx="8" fill="#152015" stroke="#388e3c" stroke-width="1.5"/>
+  <text x="360" y="437" text-anchor="middle" fill="#7ee787" font-size="10" font-weight="bold">🖥️ App Server 2</text>
+  <text x="360" y="452" text-anchor="middle" fill="#aaa" font-size="9">AZ-1b · Apache</text>
+  <text x="360" y="465" text-anchor="middle" fill="#aaa" font-size="9">Port 80 (from NLB)</text>
+  <text x="360" y="478" text-anchor="middle" fill="#aaa" font-size="9">Port 22 (from Bastion)</text>
+  <text x="360" y="491" text-anchor="middle" fill="#ff9900" font-size="9">Golden AMI</text>
+
+  <!-- App Server 3 (scale-out) -->
+  <rect x="480" y="415" width="160" height="85" rx="8" fill="#101a10" stroke="#388e3c" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="560" y="437" text-anchor="middle" fill="#3fb950" font-size="10" font-weight="bold">🖥️ App Server N</text>
+  <text x="560" y="455" text-anchor="middle" fill="#555" font-size="9">Scale-out (max 4)</text>
+  <text x="560" y="470" text-anchor="middle" fill="#555" font-size="9">Auto Scaling</text>
+  <text x="560" y="488" text-anchor="middle" fill="#ff9900" font-size="9">Golden AMI</text>
+
+  <!-- NAT → Private (outbound) -->
+  <line x1="570" y1="335" x2="560" y2="412" stroke="#4a9eda" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="590" y="375" fill="#4a9eda" font-size="8">outbound</text>
+
+  <!-- Target Group label -->
+  <rect x="440" y="548" width="140" height="26" rx="5" fill="#132030" stroke="#4a9eda" stroke-width="1"/>
+  <text x="510" y="564" text-anchor="middle" fill="#7ec8e3" font-size="9" font-weight="bold">Target Group → ASG</text>
+
+  <!-- CloudWatch Logs -->
+  <rect x="50" y="548" width="170" height="26" rx="5" fill="#1a1a30" stroke="#7b67ee" stroke-width="1"/>
+  <text x="135" y="564" text-anchor="middle" fill="#a78bfa" font-size="9" font-weight="bold">📊 CloudWatch Flow Logs</text>
+
+  <!-- ══════════ VPC 1 BOX (Bastion VPC) ══════════ -->
+  <rect x="730" y="200" width="240" height="200" rx="10" fill="none" stroke="#c9a227" stroke-width="2" stroke-dasharray="8,4"/>
+  <text x="750" y="220" fill="#c9a227" font-size="11" font-weight="bold">VPC 1 — Bastion VPC</text>
+  <text x="750" y="233" fill="#c9a227" font-size="9">(192.168.0.0/16)</text>
+
+  <!-- Bastion Host -->
+  <rect x="755" y="245" width="190" height="90" rx="8" fill="#2a1f00" stroke="#c9a227" stroke-width="1.5"/>
+  <text x="850" y="268" text-anchor="middle" fill="#ffd700" font-size="11" font-weight="bold">🏰 Bastion Host</text>
+  <text x="850" y="283" text-anchor="middle" fill="#aaa" font-size="9">Public Subnet</text>
+  <text x="850" y="296" text-anchor="middle" fill="#aaa" font-size="9">Elastic IP (EIP)</text>
+  <text x="850" y="309" text-anchor="middle" fill="#aaa" font-size="9">Port 22 open from public</text>
+  <text x="850" y="322" text-anchor="middle" fill="#aaa" font-size="9">Jump server → Private EC2</text>
+
+  <!-- SSM label -->
+  <rect x="755" y="350" width="190" height="30" rx="6" fill="#1a1830" stroke="#7b67ee" stroke-width="1"/>
+  <text x="850" y="368" text-anchor="middle" fill="#a78bfa" font-size="10" font-weight="bold">🔑 AWS SSM Session Mgr</text>
+
+  <!-- ══════════ TRANSIT GATEWAY ══════════ -->
+  <rect x="730" y="430" width="240" height="50" rx="8" fill="#1a0d2e" stroke="#9c6fde" stroke-width="2"/>
+  <text x="850" y="450" text-anchor="middle" fill="#c084fc" font-size="11" font-weight="bold">🔁 Transit Gateway</text>
+  <text x="850" y="465" text-anchor="middle" fill="#aaa" font-size="9">Private VPC-to-VPC</text>
+
+  <!-- TGW to VPC2 arrow -->
+  <line x1="730" y1="455" x2="695" y2="455" stroke="#9c6fde" stroke-width="1.5"/>
+  <polygon points="698,450 688,455 698,460" fill="#9c6fde"/>
+  <!-- TGW to VPC1 arrow -->
+  <line x1="850" y1="430" x2="850" y2="382" stroke="#9c6fde" stroke-width="1.5"/>
+  <polygon points="845,385 850,375 855,385" fill="#9c6fde"/>
+
+  <!-- Bastion SSH arrow to private instances -->
+  <line x1="730" y1="290" x2="690" y2="460" stroke="#c9a227" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <polygon points="686,457 688,466 695,461" fill="#c9a227"/>
+  <text x="715" y="380" fill="#c9a227" font-size="8" transform="rotate(-60,715,380)">SSH</text>
+
+  <!-- S3 Bucket -->
+  <rect x="730" y="510" width="240" height="50" rx="8" fill="#1a2010" stroke="#3fb950" stroke-width="1.5"/>
+  <text x="850" y="530" text-anchor="middle" fill="#7ee787" font-size="11" font-weight="bold">🪣 S3 Bucket</text>
+  <text x="850" y="545" text-anchor="middle" fill="#aaa" font-size="9">App config · IAM role access only</text>
+
+  <!-- S3 to App servers -->
+  <line x1="730" y1="535" x2="648" y2="460" stroke="#3fb950" stroke-width="1" stroke-dasharray="3,3"/>
+
+  <!-- ══════════ LEGEND ══════════ -->
+  <rect x="30" y="648" width="940" height="42" rx="6" fill="#111" stroke="#333" stroke-width="1"/>
+  <circle cx="55" cy="669" r="5" fill="#4a9eda"/><text x="65" y="673" fill="#aaa" font-size="9">Internet/Public flow</text>
+  <circle cx="185" cy="669" r="5" fill="#2ea043"/><text x="195" y="673" fill="#aaa" font-size="9">App VPC (172.32.0.0/16)</text>
+  <circle cx="335" cy="669" r="5" fill="#c9a227"/><text x="345" y="673" fill="#aaa" font-size="9">Bastion VPC (192.168.0.0/16)</text>
+  <circle cx="500" cy="669" r="5" fill="#9c6fde"/><text x="510" y="673" fill="#aaa" font-size="9">Transit Gateway (private)</text>
+  <circle cx="645" cy="669" r="5" fill="#a78bfa"/><text x="655" y="673" fill="#aaa" font-size="9">CloudWatch / SSM</text>
+  <circle cx="755" cy="669" r="5" fill="#ff9900"/><text x="765" y="673" fill="#aaa" font-size="9">Golden AMI / S3</text>
+</svg>
