@@ -17,8 +17,9 @@
 
 ## 📐 Architecture Diagram
 
-<img width="1740" height="1070" alt="image" src="https://github.com/user-attachments/assets/603d403d-5d3f-4883-9848-fbfd622b56c4" />
+<img width="1903" height="879" alt="Screenshot 2026-03-08 130549" src="https://github.com/user-attachments/assets/c00d1242-7b03-43a6-ba24-0f7a2e0cef45" />
 
+<img width="1740" height="1070" alt="image" src="https://github.com/user-attachments/assets/603d403d-5d3f-4883-9848-fbfd622b56c4" />
 
 ---
 
